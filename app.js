@@ -66,6 +66,8 @@
       stateLabel: stateLabel,
       isIt: /information technology/i.test(t.activityEn)
     };
+  }).filter(function (row) {
+    return row.state !== 'expired';
   });
 
   function el(tag, className, text) {
@@ -248,7 +250,7 @@
       if (badge) { badge.textContent = n ? n + ' listed' : ''; }
     });
     emptyEl.hidden = shown > 0;
-    if (countEl) { countEl.textContent = 'Showing ' + shown + ' of ' + feed.count + ' tenders'; }
+    if (countEl) { countEl.textContent = 'Showing ' + shown + ' of ' + rows.length + ' active tenders'; }
   }
 
   var activeFilter = 'all';
